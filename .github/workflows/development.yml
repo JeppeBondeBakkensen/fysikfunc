@@ -2,10 +2,15 @@ name: Development Release
 
 on:
   workflow_dispatch:
-
+    inputs:
+      next_version:
+        description: "Next PyPI version to test, without the .dev suffix"
+        required: true
 jobs:
   build:
     uses: ./.github/workflows/build.yml
+    with:
+      package_version: ${{ inputs.next_version }}.dev${{ github.run_number }}
 
   publish:
     needs: build

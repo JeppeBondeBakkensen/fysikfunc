@@ -79,8 +79,7 @@ wheels = [
 ]
 
 [[package]]
-name = "fysikudregninger"
-version = "0.1.0"
+name = "fysikfunc"
 source = { editable = "." }
 dependencies = [
     { name = "numpy" },

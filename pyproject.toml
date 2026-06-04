@@ -1,6 +1,6 @@
 [project]
 name = "fysikfunc"
-version = "0.1.1"
+dynamic = ["version"]
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.14"
@@ -15,14 +15,15 @@ plot = ["matplotlib>=3.6.3"]
 
 # Defines how the package is built when running commands like `uv build`.
 [build-system]
-# Uses uv's build backend, pinned to compatible 0.11.x releases.
-requires = ["uv_build>=0.11.18,<0.12"]
-build-backend = "uv_build"
+# Uses Hatchling with uv-dynamic-versioning so releases get their version from Git tags.
+requires = ["hatchling", "uv-dynamic-versioning"]
+build-backend = "hatchling.build"
 
-# Keeps the published package name `Fysikfunc` while using the actual
-# Python import package in `src/fysikfunc`.
-[tool.uv.build-backend]
-module-name = "fysikfunc"
+[tool.hatch.version]
+source = "uv-dynamic-versioning"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fysikfunc"]
 
 # Groups development-only dependencies so they can be installed with `uv sync --dev`.
 [dependency-groups]

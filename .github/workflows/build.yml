@@ -2,6 +2,11 @@ name: Build
 
 on:
   workflow_call:
+    inputs:
+      package_version:
+        required: false
+        type: string
+        default: ""
   workflow_dispatch:
   push:
     branches: [main]
@@ -15,6 +20,9 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
 
       - name: Set up uv
         uses: astral-sh/setup-uv@v6
@@ -29,7 +37,14 @@ jobs:
         run: uv run ruff check
 
       - name: Build package
+        if: ${{ inputs.package_version == '' }}
         run: uv build
+
+      - name: Build package with version override
+        if: ${{ inputs.package_version != '' }}
+        run: uv build
+        env:
+          UV_DYNAMIC_VERSIONING_BYPASS: ${{ inputs.package_version }}
 
       - name: Upload package artifact
         uses: actions/upload-artifact@v4
