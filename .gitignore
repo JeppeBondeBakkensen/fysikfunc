@@ -5,5 +5,4 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .coverage
-fit_tools
-plot_tools
+

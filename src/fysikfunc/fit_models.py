@@ -1,22 +1,7 @@
 import numpy as np
 from scipy.optimize import curve_fit
 
-# The model functions
-
-
-def Gaussian(x, A, mu, sigma):
-    return A * np.exp(-((x - mu) ** 2) / (2 * sigma**2))
-
-
-def Gaussian_background(x, A, mu, sigma, C):
-    return Gaussian(x, A, mu, sigma) + C
-
-
-def Cauchy(x, A, x0, gamma, C):
-    return A * (gamma**2 / ((x - x0) ** 2 + gamma**2)) + C
-
-
-# Now i will make a generic helper with for functions so that i can use it in the future
+from fysikfunc import Cauchy, Gaussian, Gaussian_background
 
 
 def _fit_model(x, y, yerr, model, p0):
@@ -39,10 +24,6 @@ def _fit_model(x, y, yerr, model, p0):
     residuals = y - y_fit
 
     return popt, perr, y_fit, residuals
-
-
-# Here is the so called fit_helper for the specifik functins that
-# we have used in this assignment
 
 
 def fit_Gaussian(x, y, yerr):
