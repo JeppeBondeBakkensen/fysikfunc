@@ -1,0 +1,34 @@
+[project]
+name = "fysikfunc"
+version = "0.1.1"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+# Defines the list of packages that are required for the project,
+# along with the version constraints that should be used when installing them.
+dependencies = ["numpy>=2.4.6", "sympy>=1.14.0"]
+
+# Optional dependencies are installed only when requested.
+# Example: uv sync --extra plot
+[project.optional-dependencies]
+plot = ["matplotlib>=3.6.3"]
+
+# Defines how the package is built when running commands like `uv build`.
+[build-system]
+# Uses uv's build backend, pinned to compatible 0.11.x releases.
+requires = ["uv_build>=0.11.18,<0.12"]
+build-backend = "uv_build"
+
+# Keeps the published package name `Fysikfunc` while using the actual
+# Python import package in `src/fysikfunc`.
+[tool.uv.build-backend]
+module-name = "fysikfunc"
+
+# Groups development-only dependencies so they can be installed with `uv sync --dev`.
+[dependency-groups]
+# The dev group includes both linting and testing tools.
+dev = [{ include-group = "lint" }, { include-group = "test" }]
+# Test tools used for running the test suite.
+test = ["pytest>=9.0.3"]
+# Linting tools used for checking code style and common issues.
+lint = ["ruff>=0.15.15"]
