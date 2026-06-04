@@ -1,12 +1,30 @@
 [project]
 name = "fysikfunc"
 dynamic = ["version"]
-description = "Add your description here"
+description = "This is a package made to solve physics problems for people at the University of Copenhagen"
 readme = "README.md"
-requires-python = ">=3.14"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Jeppe Bonde Bakkensen" }]
+
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+
 # Defines the list of packages that are required for the project,
 # along with the version constraints that should be used when installing them.
-dependencies = ["numpy>=2.4.6", "sympy>=1.14.0"]
+dependencies = [
+    "numpy>=2.4.6",
+    "scipy>=1.17.1",
+    "sympy>=1.14.0",
+]
+
+[project.urls]
+Repository = "https://github.com/JeppeBondeBakkensen/fysikfunc"
+Issues = "https://github.com/JeppeBondeBakkensen/fysikfunc/issues"
 
 # Optional dependencies are installed only when requested.
 # Example: uv sync --extra plot
@@ -25,6 +43,44 @@ source = "uv-dynamic-versioning"
 [tool.hatch.build.targets.wheel]
 packages = ["src/fysikfunc"]
 
+[tool.black]
+line-length = 88
+
+[tool.ruff]
+# Exclude a variety of commonly ignored directories.
+exclude = [
+    ".git",
+    ".mypy_cache",
+    ".pyenv",
+    ".pytest_cache",
+    ".pytype",
+    ".ruff_cache",
+    ".venv",
+    "__pypackages__",
+    "_build",
+    "buck-out",
+    "build",
+    "dist",
+    "venv",
+]
+
+[tool.ruff.lint]
+# E/F catch style and likely code errors, I sorts imports, B catches bug-prone
+# patterns, and UP suggests modern Python syntax.
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+# Require pytest 9+, show a summary for non-passing tests, and only discover
+# tests from the dedicated tests directory.
+minversion = "9.0"
+addopts = "-ra"
+testpaths = ["tests"]
+
+# Type checker
+[tool.ty.src]
+include = ["src", "tests"]
+exclude = ["!**/build/"]
+
 # Groups development-only dependencies so they can be installed with `uv sync --dev`.
 [dependency-groups]
 # The dev group includes both linting and testing tools.
@@ -32,4 +88,4 @@ dev = [{ include-group = "lint" }, { include-group = "test" }]
 # Test tools used for running the test suite.
 test = ["pytest>=9.0.3"]
 # Linting tools used for checking code style and common issues.
-lint = ["ruff>=0.15.15"]
+lint = ["ruff>=0.15.15", "black >= 26.0.0"]
